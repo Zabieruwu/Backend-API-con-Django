@@ -1,9 +1,10 @@
 from django.urls import path
-from .views import CustomerListCreateView, CustomerDetailView
+from .views import CustomerListCreateView, CustomerDetailView, HealthCheckView
 
 urlpatterns = [
     path("customers/", CustomerListCreateView.as_view()),
     path("customers/<int:pk>/", CustomerDetailView.as_view()),
+    path("health/", HealthCheckView.as_view()),
 ]
 # Estas rutas URL permiten acceder a las vistas para listar/crear clientes y obtener detalles de un cliente especifico.
 # Con estas rutas, podemos manejar solicitudes HTTP GET y POST en /customers/ y solicitudes GET en /customers/<id>/.
